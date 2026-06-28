@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace Patient{% endblock %}
+
+{% block body %}
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-success mb-4">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{{ path('patient_home') }}">
+            🧑‍⚕️ Espace Patient
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+
+                <!-- Mes rendez-vous -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('patient_rendezvous') }}">
+                        📅 Mes rendez-vous
+                    </a>
+                </li>
+
+                <!-- Prendre rendez-vous -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('patient_prendre_rdv') }}">
+                        ➕ Prendre un rendez-vous
+                    </a>
+                </li>
+
+                <!-- Déconnexion -->
+                <li class="nav-item">
+                    <a class="nav-link text-warning" href="{{ path('app_logout') }}">
+                        🚪 Déconnexion
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <h1 class="mb-4">
+        Bienvenue {{ app.user.prenom }} {{ app.user.nom }} 😊
+    </h1>
+
+    <p>
+        Depuis votre espace patient, vous pouvez consulter et gérer vos rendez-vous médicaux.
+    </p>
+</div>
+
+{% endblock %}

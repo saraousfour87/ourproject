@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace Médecin{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+
+
+
+  <h1>
+    Bienvenue Dr {{ app.user.prenom }} {{ app.user.nom }} 👨‍⚕️
+</h1>
+
+    <hr>
+
+    <ul class="list-group">
+        <li class="list-group-item">
+            <a href="{{ path('medecin_new_date') }}">ajouter disponibilite </a>
+        </li>
+        <li class="list-group-item">
+            <a href="{{ path('medecin_liste_disponibilite') }}">mes disponibilite</a>
+        </li>
+        <li class="list-group-item">
+            <a href="#">mes patients</a>
+        </li>
+        <li class="list-group-item text-danger">
+            <a href="{{ path('app_logout') }}">Déconnexion</a>
+        </li>
+    </ul>
+
+</div>
+{% endblock %}

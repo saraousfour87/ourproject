@@ -1,0 +1,33 @@
+
+{% extends 'base.html.twig' %}
+{% block title %}Liste des disponibilités{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h2>Mes disponibilités</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Date et Heure</th>
+                <th>Statut</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for disponibilite in disponibilites %}
+                <tr>
+                    <td>{{ disponibilite.dateHeure|date('d/m/Y H:i') }}</td>
+                    <td>
+                        {% if disponibilite.estReserve %}
+                            Réservé
+                        {% else %}
+                            Disponible
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="2">Aucune disponibilité trouvée.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+        {% endblock %}
